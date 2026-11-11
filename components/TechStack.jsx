@@ -66,6 +66,7 @@ const categories = [
     Icon: DatabaseIcon,
     items: [
       { name: 'PostgreSQL', dot: '#336791' },
+      { name: 'MongoDB',      dot: '#339933' },
       { name: 'MySQL',      dot: '#4479a1' },
     ],
   },

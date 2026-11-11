@@ -23,7 +23,7 @@ export default function Home() {
   const yearsExp = getYearsExp(experiences);
   const [viewCount, setViewCount] = useState(null);
   const role = useTypingText(
-    ["Web Developer", "Full Stack Developer"],
+    ["AI Engineer", "Full Stack Developer"],
     80,
     1500,
   );
@@ -188,7 +188,7 @@ export default function Home() {
         </div>
 
         <div className="hero-image-card">
-          <img src="/images/charl.jpg" alt="Charl Eduard Narvaez" />
+          <img src="/images/pfp.png" alt="Charl Eduard Narvaez" />
         </div>
 
         <div className="hero-float-icon hero-float-right" aria-hidden>

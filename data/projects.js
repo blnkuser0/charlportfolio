@@ -1,7 +1,50 @@
+const uctgFeatures = [
+  {
+    title: "Timeproof",
+    description: "Clock in, take breaks, and track hours against the scheduled shift. Every record is time-stamped and auditable.",
+    image: "/images/uctg/uctg-timeproof.png",
+  },
+  {
+    title: "Attendance",
+    description: "Live team board showing who is on shift, on break, offline, or on leave, grouped by night and day shifts.",
+    image: "/images/uctg/uctg-attendance.png",
+  },
+  {
+    title: "Employee Timesheet",
+    description: "Per-employee calendar for the pay cut-off with hours worked, overtime, absences, and editable time entries.",
+    image: "/images/uctg/uctg-attendance-employee.png",
+  },
+  {
+    title: "Leave Requests",
+    description: "Time-off requests with a two-step approval flow: HR review followed by the admin's final decision.",
+    image: "/images/uctg/uctg-time-away.png",
+  },
+  {
+    title: "Leave Calendar",
+    description: "Monthly calendar of approved and pending leaves so everyone can see who is away.",
+    image: "/images/uctg/uctg-time-away-calendar.png",
+  },
+  {
+    title: "Employee Management",
+    description: "Employee directory with search and filters by role, shift, and employment status.",
+    image: "/images/uctg/uctg-employee-management.png",
+  },
+  {
+    title: "Roles & Permissions",
+    description: "Custom roles with granular, per-module permissions for projects, attendance, leaves, and user management.",
+    image: "/images/uctg/uctg-roles-permissions.png",
+  },
+  {
+    title: "Client Payments",
+    description: "Track client contracts, monthly installments, collections, and upcoming or overdue payments.",
+    image: "/images/uctg/uctg-client-payments.png",
+  },
+];
+
 const projects = [
   {
     id: 1,
-    title: "Supra app",
+    title: "Suprah-AI",
     tech: ["Node.js", "Next.js", "TypeScript", "MongoDB"],
     description:
       "CRM and load board platform for transportation logistics with real-time updates, AI-powered tools, and optimized dispatch workflows.",
@@ -10,6 +53,20 @@ const projects = [
     ],
     url: "https://fitout-manager-mockup.vercel.app/",
     github: "",
+  },
+  {
+    id: 8,
+    title: "UCTG Workspace",
+    tech: ["Next.js", "TypeScript", "Express", "MongoDB", "Socket.IO"],
+    description:
+      "All-in-one internal workspace for Ugnexa Catalyst covering projects and tasks, real-time team chat, time tracking and attendance, leave approvals, client billing, and role-based access control.",
+    images: uctgFeatures.map((f) => f.image),
+    features: uctgFeatures,
+    url: "",
+    github: [
+      { label: "Frontend", url: "https://github.com/blnkuser0/uctg-frontend" },
+      { label: "Backend", url: "https://github.com/blnkuser0/uctg-backend" },
+    ],
   },
   {
     id: 2,
@@ -23,6 +80,16 @@ const projects = [
       "/images/fitout/fit-mess.png",
     ],
     url: "https://fitout-manager-mockup.vercel.app/",
+    github: "",
+  },
+  {
+    id: 7,
+    title: "Apex Innovations",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    description:
+      "Responsive company profile and marketing website for Apex Innovations Inc., showcasing its IT products, technology solutions, and industries served, with a contact form for consultation inquiries.",
+    images: ["/images/apex/1.png"],
+    url: "https://apexinnovations.ph/",
     github: "",
   },
   {
