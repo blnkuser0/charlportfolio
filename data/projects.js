@@ -51,7 +51,7 @@ const projects = [
     images: ["/images/suprah/supra.png",
       "/images/suprah/crm-login.png",
     ],
-    url: "https://fitout-manager-mockup.vercel.app/",
+    url: "",
     github: "",
   },
   {

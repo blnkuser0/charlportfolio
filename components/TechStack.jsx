@@ -33,52 +33,48 @@ const categories = [
   {
     id: 'frontend',
     title: 'Frontend',
-    color: '#f59e0b',
     Icon: MonitorIcon,
     items: [
-      { name: 'HTML5',      dot: '#e34f26' },
-      { name: 'CSS3',       dot: '#2965f1' },
-      { name: 'JavaScript', dot: '#f7df1e' },
-      { name: 'React.js',   dot: '#61dafb' },
-      { name: 'Next.js',    dot: '#339933' },
-      { name: 'Bootstrap',  dot: '#7952b3' },
-      { name: 'jQuery',     dot: '#0769ad' },
+      'HTML5',
+      'CSS3',
+      'JavaScript',
+      'React.js',
+      'Next.js',
+      'Bootstrap',
+      'jQuery',
     ],
   },
   {
     id: 'backend',
     title: 'Backend',
-    color: '#10b981',
     Icon: ServerIcon,
     items: [
-      { name: 'Node.js',     dot: '#339933' },
-      { name: 'Express.js',  dot: '#888888' },
-      { name: 'REST API',    dot: '#ff6b6b' },
-      { name: 'TypeScript',  dot: '#0769ad' },
-      { name: 'Java',        dot: '#f89820' },
-      { name: 'Laravel',     dot: '#ff2d20' },
+      'Node.js',
+      'Express.js',
+      'REST API',
+      'TypeScript',
+      'Java',
+      'Laravel',
     ],
   },
   {
     id: 'database',
     title: 'Database',
-    color: '#3b82f6',
     Icon: DatabaseIcon,
     items: [
-      { name: 'PostgreSQL', dot: '#336791' },
-      { name: 'MongoDB',      dot: '#339933' },
-      { name: 'MySQL',      dot: '#4479a1' },
+      'PostgreSQL',
+      'MongoDB',
+      'MySQL',
     ],
   },
   {
     id: 'tools',
     title: 'Tools',
-    color: '#8b5cf6',
     Icon: WrenchIcon,
     items: [
-      { name: 'Git',     dot: '#f05032' },
-      { name: 'GitHub',  dot: '#cccccc' },
-      { name: 'Postman', dot: '#ff6c37' },
+      'Git',
+      'GitHub',
+      'Postman',
     ],
   },
 ];
@@ -92,19 +88,19 @@ export default function TechStack() {
       </div>
 
       <div className="techstack-grid">
-        {categories.map(({ id, title, color, Icon, items }) => (
+        {categories.map(({ id, title, Icon, items }) => (
           <div key={id} className="tech-card">
             <div className="tech-card-head">
-              <div className="tech-card-icon" style={{ background: `${color}22`, color }}>
+              <div className="tech-card-icon">
                 <Icon />
               </div>
-              <span className="tech-card-title" style={{ color }}>{title}</span>
+              <span className="tech-card-title">{title}</span>
             </div>
             <ul className="tech-item-list">
               {items.map((item) => (
-                <li key={item.name} className="tech-item">
-                  <span className="tech-dot" style={{ background: item.dot }} />
-                  {item.name}
+                <li key={item} className="tech-item">
+                  <span className="tech-dot" />
+                  {item}
                 </li>
               ))}
             </ul>
