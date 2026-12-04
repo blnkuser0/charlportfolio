@@ -1,90 +1,47 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
-const TEXTS = ['Getting things ready...', 'Finalizing setup...'];
+const LINES = [
+  { text: 'npm run portfolio', kind: 'cmd' },
+  { text: 'loading projects', kind: 'ok' },
+  { text: 'reading career log', kind: 'ok' },
+  { text: 'starting charl-bot', kind: 'ok' },
+  { text: 'ready. welcome in.', kind: 'done' },
+];
+const STEP_MS = 320;
 
 export default function LoadingScreen() {
-  const [textIndex, setTextIndex] = useState(0);
-  const [textVisible, setTextVisible] = useState(true);
+  const [shown, setShown] = useState(1);
   const [fadeOut, setFadeOut] = useState(false);
   const [gone, setGone] = useState(false);
 
+  /* Keep the page from scrolling behind the overlay */
   useEffect(() => {
-    const htmlEl = document.documentElement;
-    const bodyEl = document.body;
-
-    if (!gone) {
-      htmlEl.classList.add('loading-active');
-      bodyEl.classList.add('loading-active');
-    } else {
-      htmlEl.classList.remove('loading-active');
-      bodyEl.classList.remove('loading-active');
-    }
-
-    return () => {
-      htmlEl.classList.remove('loading-active');
-      bodyEl.classList.remove('loading-active');
-    };
+    const els = [document.documentElement, document.body];
+    els.forEach((el) => el.classList.toggle('loading-active', !gone));
+    return () => els.forEach((el) => el.classList.remove('loading-active'));
   }, [gone]);
 
   useEffect(() => {
-    const switchText = setTimeout(() => {
-      setTextVisible(false);
-      setTimeout(() => {
-        setTextIndex(1);
-        setTextVisible(true);
-      }, 350);
-    }, 1300);
-
-    const startFade = setTimeout(() => setFadeOut(true), 2500);
-    const remove = setTimeout(() => setGone(true), 3050);
-
-    return () => {
-      clearTimeout(switchText);
-      clearTimeout(startFade);
-      clearTimeout(remove);
-    };
+    const timers = LINES.slice(1).map((_, i) => setTimeout(() => setShown(i + 2), STEP_MS * (i + 1)));
+    const total = STEP_MS * LINES.length;
+    timers.push(setTimeout(() => setFadeOut(true), total + 250));
+    timers.push(setTimeout(() => setGone(true), total + 700));
+    return () => timers.forEach(clearTimeout);
   }, []);
 
   if (gone) return null;
 
   return (
-    <div className={`ls-root${fadeOut ? ' ls-root--out' : ''}`} aria-hidden="true">
-      {/* Background orbs */}
-      <div className="ls-orb ls-orb-1" />
-      <div className="ls-orb ls-orb-2" />
-      <div className="ls-orb ls-orb-3" />
-
-      <div className="ls-center">
-        {/* Orbital ring loader */}
-        <div className="ls-logo-wrap">
-          <div className="ls-ring ls-ring-1">
-            <div className="ls-ring-dot" />
-          </div>
-          <div className="ls-ring ls-ring-2">
-            <div className="ls-ring-dot" />
-          </div>
-          <div className="ls-ring ls-ring-3">
-            <div className="ls-ring-dot" />
-          </div>
-          <div className="ls-logo">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="16 18 22 12 16 6" />
-              <polyline points="8 6 2 12 8 18" />
-              <line x1="14" y1="4" x2="10" y2="20" />
-            </svg>
-          </div>
-        </div>
-
-        <p className="ls-brand">Charl.Dev</p>
-
-        <p className={`ls-text${textVisible ? ' ls-text--show' : ''}`}>
-          {TEXTS[textIndex]}
-        </p>
-
-        <div className="ls-progress-wrap">
-          <div className="ls-progress-bar" />
-        </div>
+    <div className={`boot${fadeOut ? ' boot--out' : ''}`} aria-hidden="true">
+      <div className="boot-box">
+        {LINES.slice(0, shown).map((line) => (
+          <p key={line.text} className={`boot-line boot-line--${line.kind}`}>
+            <span className="boot-mark">{line.kind === 'cmd' ? '$' : line.kind === 'ok' ? '✓' : '→'}</span>
+            {line.text}
+          </p>
+        ))}
+        <span className="boot-cursor" />
       </div>
     </div>
   );

@@ -1,57 +1,60 @@
 import experiences from '../data/experiences';
 import ExperienceDuration from './ExperienceDuration';
+import SectionHeader from './SectionHeader';
+import Certificates from './Certificates';
+
+/* Stable fake commit hash per role, purely decorative */
+function shortHash(text) {
+  let h = 5381;
+  for (const ch of text) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0;
+  return h.toString(16).padStart(7, '0').slice(0, 7);
+}
 
 export default function Experience() {
   return (
-    <section className="experience-section" aria-labelledby="experience-heading">
-      <div className="section-header">
-        <h2 id="experience-heading" className="section-title">Work Experience</h2>
-        <div className="section-underline" />
-      </div>
+    <section className="section" aria-labelledby="log-heading">
+      <div className="container">
+        <SectionHeader
+          id="log-heading"
+          index="03"
+          label="log"
+          title="Career log"
+          description="Where I've worked, newest first, from IT support to full-stack development."
+        />
 
-      <div className="exp-timeline" role="list">
-        {experiences.map((item) => (
-          <article
-            key={item.id}
-            className="exp-item"
-            role="listitem"
-            aria-label={`${item.title} at ${item.company}`}
-          >
-            <div className="exp-dot" aria-hidden="true" />
+        <p className="log-cmd reveal" aria-hidden="true">
+          <span className="prompt">$</span> git log --career
+        </p>
 
-            <div className="exp-card">
-              <div className="exp-card-top">
-                <h3 className="exp-title">{item.title}</h3>
-                <div className="exp-period-wrap">
-                  <span className="exp-period">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                      <line x1="16" y1="2" x2="16" y2="6" />
-                      <line x1="8" y1="2" x2="8" y2="6" />
-                      <line x1="3" y1="10" x2="21" y2="10" />
-                    </svg>
+        <ol className="log">
+          {experiences.map((item, i) => {
+            const isCurrent = item.period.includes('Present');
+            return (
+              <li key={item.id} className="log-entry reveal">
+                <span className="log-node" aria-hidden="true" />
+                <p className="log-meta">
+                  <span className="log-hash">{shortHash(item.company + item.title)}</span>
+                  {i === 0 && isCurrent && <span className="log-head">HEAD → now</span>}
+                  <span className="log-date">
                     {item.period}
+                    <span className="log-sep" aria-hidden="true">·</span>
+                    <ExperienceDuration period={item.period} />
                   </span>
-                  <ExperienceDuration period={item.period} />
-                </div>
-              </div>
+                </p>
+                <h3 className="log-title">
+                  {item.title} <span className="log-at">@ {item.company}</span>
+                </h3>
+                <ul className="log-points">
+                  {item.highlights.map((point, j) => (
+                    <li key={j}>{point}</li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ol>
 
-              <p className="exp-company">{item.company}</p>
-
-              <ul className="exp-highlights" aria-label="Responsibilities and achievements">
-                {item.highlights.map((point, i) => (
-                  <li key={i} className="exp-highlight">
-                    <svg className="exp-highlight-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                      <polyline points="22 4 12 14.01 9 11.01" />
-                    </svg>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))}
+        <Certificates />
       </div>
     </section>
   );

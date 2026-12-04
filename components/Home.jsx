@@ -1,183 +1,115 @@
-"use client";
-import useTypingText from "../hooks/useTypingText";
-import projects from "../data/projects";
+import profile, { highlights } from "../data/profile";
 import experiences from "../data/experiences";
+import projects from "../data/projects";
+import { getYearsExp } from "../lib/experience";
+import TypingRole from "./TypingRole";
+import { ArrowRightIcon, DownloadIcon } from "./icons";
 
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
-function getYearsExp(exps) {
-  let earliest = new Date();
-  exps.forEach((exp) => {
-    const startStr = exp.period.split(' - ')[0].trim();
-    const [mon, year] = startStr.split(' ');
-    const d = new Date(parseInt(year), MONTHS.indexOf(mon), 1);
-    if (d < earliest) earliest = d;
-  });
-  return Math.floor((new Date() - earliest) / (1000 * 60 * 60 * 24 * 365.25));
-}
+/* Tiny JSON "syntax highlighter" for the code window */
+const Key = ({ children }) => <span className="tk-key">&quot;{children}&quot;</span>;
+const Str = ({ children }) => <span className="tk-str">&quot;{children}&quot;</span>;
+const P = ({ children }) => <span className="tk-punct">{children}</span>;
 
 export default function Home() {
   const yearsExp = getYearsExp(experiences);
-  const role = useTypingText(
-    ["AI Assisted Engineer", "Full Stack Developer"],
-    80,
-    1500,
-  );
+  const current = experiences.find((e) => e.period.includes("Present"));
+  const companyShort = current?.company.split(" ").slice(0, 2).join(" ");
+
+  const stats = [
+    { value: `${yearsExp}+`, label: "years building for the web" },
+    { value: `${projects.length}`, label: "projects shipped" },
+    ...highlights,
+  ];
 
   return (
-    <section className="hero-section" aria-labelledby="home-heading">
-      <h1 id="home-heading" className="sr-only">
-        Home
-      </h1>
+    <section className="hero" aria-labelledby="home-heading">
+      <div className="hero-bg" aria-hidden="true" />
 
-      {/* ── Left: Text ── */}
-      <div className="hero-content">
-        <div className="hero-badge">
-          Available for opportunities
-        </div>
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <p className="hero-cmd">
+            <span className="prompt">$</span> whoami
+          </p>
 
-        <div className="hero-title">
-          Hi, I&apos;m
-          <span className="hero-name">Charl Eduard</span>
-        </div>
+          <h1 id="home-heading" className="hero-name">
+            Charl Eduard
+            <br />
+            Narvaez<span className="hero-name-caret" aria-hidden="true" />
+          </h1>
 
-        <div className="hero-role" aria-live="polite">
-          <span className="typing-role">{role}</span>
-          <span className="cursor" aria-hidden />
-        </div>
+          <p className="hero-role">
+            <span className="hero-role-arrow" aria-hidden="true">→</span>
+            <TypingRole phrases={profile.roles} />
+          </p>
 
-        <p className="hero-desc">
-          I build and improve web applications with a focus on real-world usability 
-          from backend logic and API integrations to frontend experience and system reliability. 
-          Most of my work involves refining workflows, fixing edge-case issues, 
-          optimizing user interactions, and making complex systems feel smooth and intuitive 
-          for both admins and end users. I enjoy turning rough or incomplete features into polished, 
-          production-ready experiences through continuous testing, debugging, and iteration.
-        </p>
+          <p className="hero-intro">{profile.intro}</p>
 
-        <div className="hero-actions">
-          <a
-            href="/Resume/Charl_Eduard_Narvaez_CV.pdf"
-            download="Charl-Eduard-CV"
-            className="btn-primary"
-            title="Download my latest CV"
-          >
-            Download CV
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-          </a>
-          <a href="#contact" className="btn-secondary">
-            Contact Me
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-              <polyline points="22,6 12,13 2,6" />
-            </svg>
-          </a>
-        </div>
-
-        <div className="hero-stats">
-          <div className="stat">
-            <div className="stat-value">{yearsExp}+</div>
-            <div className="stat-label">Years Exp.</div>
+          <div className="hero-actions">
+            <a href="#work" className="btn btn-primary">
+              See my work
+              <ArrowRightIcon />
+            </a>
+            <a href={profile.resume} download="Charl-Eduard-Narvaez-CV" className="btn btn-ghost">
+              <DownloadIcon />
+              resume.pdf
+            </a>
           </div>
-          <div className="stat-divider" />
-          <div className="stat">
-            <div className="stat-value">{projects.length}+</div>
-            <div className="stat-label">Projects</div>
+
+          <ul className="hero-links" aria-label="Elsewhere">
+            <li>
+              <a href={profile.socials.github} target="_blank" rel="noopener noreferrer">github ↗</a>
+            </li>
+            <li>
+              <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">linkedin ↗</a>
+            </li>
+            <li>
+              <a href={`mailto:${profile.email}`}>email ↗</a>
+            </li>
+          </ul>
+        </div>
+
+        <div className="hero-visual">
+          <div className="hero-photo">
+            <img src={profile.photo} alt={`Portrait of ${profile.name}`} />
           </div>
-          <div className="stat-divider" />
-          <div className="stat">
-            <div className="stat-value">{experiences.length}+</div>
-            <div className="stat-label">Experiences</div>
+
+          <p className="hero-status">
+            <span className="status-dot" aria-hidden="true" />
+            open to work
+          </p>
+
+          <div className="term hero-code" aria-label="Profile summary">
+            <div className="term-bar">
+              <span className="term-dots" aria-hidden="true"><i /><i /><i /></span>
+              <span className="term-title">charl.json</span>
+            </div>
+            <pre className="term-body">
+              <P>{"{"}</P>
+              {"\n  "}<Key>role</Key><P>: </P><Str>full-stack developer</Str><P>,</P>
+              {"\n  "}<Key>stack</Key><P>: [</P><Str>next.js</Str><P>, </P><Str>node.js</Str><P>, </P><Str>ts</Str><P>],</P>
+              {"\n  "}<Key>experience</Key><P>: </P><Str>{yearsExp}+ years</Str><P>,</P>
+              {current && (
+                <>
+                  {"\n  "}<Key>currently</Key><P>: </P><Str>{companyShort}</Str><P>,</P>
+                </>
+              )}
+              {"\n  "}<Key>based_in</Key><P>: </P><Str>{profile.location}</Str>
+              {"\n"}<P>{"}"}</P>
+            </pre>
           </div>
         </div>
       </div>
 
-      {/* ── Right: Image ── */}
-      <div className="hero-image-wrap">
-        <div className="hero-image-glow" />
-
-        <div className="hero-float-icon hero-float-left" aria-hidden>
-          <svg
-            width="30"
-            height="30"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="8 17 3 12 8 7" />
-            <polyline points="16 7 21 12 16 17" />
-            <line x1="14" y1="5" x2="10" y2="19" />
-          </svg>
-        </div>
-
-        <div className="hero-image-card">
-          <img src="/images/pfp.png" alt="Charl Eduard Narvaez" />
-        </div>
-
-        <div className="hero-float-icon hero-float-right" aria-hidden>
-          <svg
-            width="30"
-            height="30"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M13 2 5 14h6l-1 8 8-12h-6l1-8Z" />
-          </svg>
-        </div>
+      <div className="container">
+        <dl className="hero-stats">
+          {stats.map((s) => (
+            <div key={s.label} className="hero-stat">
+              <dt className="hero-stat-label">{s.label}</dt>
+              <dd className="hero-stat-value">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-
-      {/* ── Scroll-down arrow ── */}
-      <button
-        className="scroll-down"
-        aria-label="Scroll to About section"
-        onClick={() =>
-          document
-            .getElementById("about")
-            ?.scrollIntoView({ behavior: "smooth" })
-        }
-      >
-        <svg
-          width="40"
-          height="40"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
-      </button>
     </section>
   );
 }
