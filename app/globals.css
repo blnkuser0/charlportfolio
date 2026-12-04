@@ -668,42 +668,6 @@ body.loading-active {
   width: 310px;
 }
 
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 88px 0 0;
-  border-top: 1px solid var(--border);
-}
-
-.hero-stat {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 4px;
-  padding: 26px 24px 34px 0;
-}
-
-.hero-stat + .hero-stat {
-  padding-left: 24px;
-  border-left: 1px solid var(--border);
-}
-
-.hero-stat-value {
-  margin: 0;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--text);
-}
-
-.hero-stat-label {
-  color: var(--subtle);
-  font-family: var(--font-mono), monospace;
-  font-size: 12.5px;
-  line-height: 1.5;
-}
-
 /* =============================================
    SECTIONS
    ============================================= */
@@ -1285,6 +1249,76 @@ body.preview-open {
   color: var(--ok);
   font-family: var(--font-mono), monospace;
   font-weight: 700;
+}
+
+/* Long bullet lists: extra points slide open on hover or via the toggle */
+.log-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.45s var(--ease), opacity 0.3s ease;
+}
+
+.log-more > .log-points {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.log-points--more {
+  margin-top: 6px;
+}
+
+.log-expand.is-open .log-more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.log-more-btn {
+  display: block;
+  margin-top: 10px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.log-more-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.log-more-btn:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.log-more-hint {
+  display: none;
+  color: var(--subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .log-more-hint {
+    display: inline;
+  }
+
+  .log-entry:hover .log-more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  /* Already showing everything, so the "+N more" toggle steps aside */
+  .log-entry:hover .log-expand:not(.is-open) .log-more-btn:not(:focus-visible) {
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
 }
 
 .certs {
@@ -1900,20 +1934,6 @@ body.preview-open {
     right: -8px;
   }
 
-  .hero-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 48px;
-  }
-
-  .hero-stat:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .hero-stat:nth-child(n + 3) {
-    border-top: 1px solid var(--border);
-  }
-
   .work-list {
     gap: 72px;
   }
@@ -1995,15 +2015,6 @@ body.preview-open {
 
   .hero-actions .btn {
     flex: 1 1 auto;
-  }
-
-  .hero-stat,
-  .hero-stat + .hero-stat {
-    padding: 20px 12px 24px 0;
-  }
-
-  .hero-stat:nth-child(even) {
-    padding-left: 16px;
   }
 
   .ask-btn {

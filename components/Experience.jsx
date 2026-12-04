@@ -2,6 +2,7 @@ import experiences from '../data/experiences';
 import ExperienceDuration from './ExperienceDuration';
 import SectionHeader from './SectionHeader';
 import Certificates from './Certificates';
+import LogPoints from './LogPoints';
 
 /* Stable fake commit hash per role, purely decorative */
 function shortHash(text) {
@@ -44,11 +45,7 @@ export default function Experience() {
                 <h3 className="log-title">
                   {item.title} <span className="log-at">@ {item.company}</span>
                 </h3>
-                <ul className="log-points">
-                  {item.highlights.map((point, j) => (
-                    <li key={j}>{point}</li>
-                  ))}
-                </ul>
+                <LogPoints points={item.highlights} />
               </li>
             );
           })}

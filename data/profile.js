@@ -30,34 +30,38 @@ export const services = [
   {
     id: 'fullstack',
     title: 'Ship full-stack features',
-    description: 'From the database schema to the last pixel, mostly with Next.js, Node.js, and TypeScript.',
+    description: 'From database architecture to the last pixel, I build scalable web applications using Next.js, React, Node.js, and TypeScript.',
   },
   {
     id: 'api',
-    title: 'Build APIs that behave',
-    description: 'REST endpoints, authentication, and role-based access that the rest of the system can rely on.',
+    title: 'Build APIs and integrations',
+    description: 'REST APIs, authentication, webhooks, role-based access, and third-party integrations that connect business systems.',
   },
   {
-    id: 'dashboard',
-    title: 'Make internal tools',
-    description: 'CRMs, HRMS portals, attendance and workspace apps that teams open every day.',
+    id: 'systems',
+    title: 'Build business-critical systems',
+    description: 'CRM platforms, sales pipelines, transportation systems, HRMS, employee monitoring, and workforce management tools.',
+  },
+  {
+    id: 'realtime',
+    title: 'Connect people in real time',
+    description: 'SMS, VoIP calling, live messaging, notifications, and customer communication through integrated platforms like Telnyx.',
   },
   {
     id: 'ai',
-    title: 'Add AI where it helps',
-    description: 'Practical AI features inside real products, like the tools in a logistics CRM and load board.',
+    title: 'Automate workflows with AI',
+    description: 'AI-powered customer engagement, intelligent responses, automated reminders, lead workflows, and human-agent handoffs.',
   },
   {
-    id: 'optimize',
-    title: "Fix what's slow or broken",
-    description: 'Production debugging, edge cases, and performance work, like cutting page load time by about 30%.',
+    id: 'desktop',
+    title: 'Build beyond the browser',
+    description: 'Electron desktop applications, screen capture, activity monitoring, device management, and geolocation tracking.',
   },
-];
-
-/* Extra numbers shown under the hero (years and project count are computed) */
-export const highlights = [
-  { value: '1,000+', label: 'employees on an HRMS I maintained' },
-  { value: '30%', label: 'faster page loads after a cleanup' },
+  {
+    id: 'production',
+    title: 'Keep production running',
+    description: 'Production debugging, deployment, regression testing, performance optimization, and continuous system improvements.',
+  },
 ];
 
 export default profile;

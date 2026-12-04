@@ -11,7 +11,7 @@ export default function TechStack() {
           index="02"
           label="stack"
           title="What I do, and what I use"
-          description="The kind of work I usually pick up, plus the tools I reach for when I do it."
+          description="I build and maintain production-ready applications that solve real business problems, from customer engagement to workforce management."
         />
 
         <div className="stack-grid">

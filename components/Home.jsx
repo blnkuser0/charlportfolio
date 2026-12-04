@@ -1,6 +1,5 @@
-import profile, { highlights } from "../data/profile";
+import profile from "../data/profile";
 import experiences from "../data/experiences";
-import projects from "../data/projects";
 import { getYearsExp } from "../lib/experience";
 import TypingRole from "./TypingRole";
 import { ArrowRightIcon, DownloadIcon } from "./icons";
@@ -14,12 +13,6 @@ export default function Home() {
   const yearsExp = getYearsExp(experiences);
   const current = experiences.find((e) => e.period.includes("Present"));
   const companyShort = current?.company.split(" ").slice(0, 2).join(" ");
-
-  const stats = [
-    { value: `${yearsExp}+`, label: "years building for the web" },
-    { value: `${projects.length}`, label: "projects shipped" },
-    ...highlights,
-  ];
 
   return (
     <section className="hero" aria-labelledby="home-heading">
@@ -98,17 +91,6 @@ export default function Home() {
             </pre>
           </div>
         </div>
-      </div>
-
-      <div className="container">
-        <dl className="hero-stats">
-          {stats.map((s) => (
-            <div key={s.label} className="hero-stat">
-              <dt className="hero-stat-label">{s.label}</dt>
-              <dd className="hero-stat-value">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

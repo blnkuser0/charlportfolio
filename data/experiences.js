@@ -5,9 +5,14 @@ const experiences = [
     company: 'Action Auto Sales & Finance LLC',
     period: 'Feb 2026 - Present',
     highlights: [
-      'Delivered full-stack features for the Transportation & Load Board system, ensuring stability and performance.',
-      'Enhanced user experience with real-time updates, AI-powered tools, and optimized workflows.',
-      'Collaborated on CRM, reporting, and key logistics functions to drive efficiency and usability.'
+      'Develop and maintain enterprise CRM, transportation, workforce management, and internal communication systems used in daily business operations.',
+      'Build end-to-end CRM features, including lead management, customer lifecycle tracking, appointment scheduling, sales pipelines, reporting dashboards, and automated workflows.',
+      'Integrate Telnyx-powered SMS, VoIP calling, and unified customer communication features, including automated reminders and missed-call text-back.',
+      'Develop AI-powered customer engagement tools using Google Gemini, supporting intelligent responses, automated workflows, and human-agent handoffs.',
+      'Develop and maintain TimeProof and its Electron-based desktop application, supporting employee time tracking, activity monitoring, screen capture, and device management.',
+      'Build real-time messaging, notifications, location tracking, and team collaboration features.',
+      'Manage third-party API integrations, database operations, production deployments, performance optimization, and system reliability.',
+      'Conduct functional, integration, and regression testing to ensure application stability and maintainability.',
     ],
   },
   {
