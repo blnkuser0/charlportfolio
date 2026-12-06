@@ -4,6 +4,17 @@ import { useId, useState } from 'react';
 
 const VISIBLE = 3;
 
+/* "Suprah CRM: Build ..." renders the short label before the colon in bold */
+function Point({ text }) {
+  const match = text.match(/^([^:]{2,40}):\s+(.+)$/s);
+  if (!match) return text;
+  return (
+    <>
+      <strong className="log-label">{match[1]}:</strong> {match[2]}
+    </>
+  );
+}
+
 /*
   Career-log bullets. Long lists show the first few; the rest slide open while the
   entry is hovered (mouse) or after pressing the toggle (touch and keyboard).
@@ -16,7 +27,7 @@ export default function LogPoints({ points }) {
     return (
       <ul className="log-points">
         {points.map((point, i) => (
-          <li key={i}>{point}</li>
+          <li key={i}><Point text={point} /></li>
         ))}
       </ul>
     );
@@ -29,14 +40,14 @@ export default function LogPoints({ points }) {
     <div className={`log-expand${open ? ' is-open' : ''}`}>
       <ul className="log-points">
         {shown.map((point, i) => (
-          <li key={i}>{point}</li>
+          <li key={i}><Point text={point} /></li>
         ))}
       </ul>
 
       <div className="log-more" id={moreId}>
         <ul className="log-points log-points--more">
           {hidden.map((point, i) => (
-            <li key={i}>{point}</li>
+            <li key={i}><Point text={point} /></li>
           ))}
         </ul>
       </div>

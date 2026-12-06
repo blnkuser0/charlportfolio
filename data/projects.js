@@ -45,9 +45,9 @@ const projects = [
   {
     id: 1,
     title: "Suprah-AI",
-    tech: ["Node.js", "Next.js", "TypeScript", "MongoDB"],
+    tech: ["Next.js", "TypeScript", "Node.js", "MongoDB", "Electron", "Telnyx"],
     description:
-      "CRM and load board platform for transportation logistics with real-time updates, AI-powered tools, and optimized dispatch workflows.",
+      "All-in-one business platform for an auto dealership group: a CRM with a unified SMS, call, and email inbox, real-time team messaging (SupraSpace), workforce time tracking with an Electron desktop app (TimeProof), location tracking, and a transportation load board.",
     images: ["/images/suprah/supra.png",
       "/images/suprah/crm-login.png",
     ],

@@ -7,7 +7,7 @@ const skills = [
   {
     id: 'backend',
     title: 'Backend',
-    items: ['Node.js', 'Express.js', 'TypeScript', 'REST API', 'WebSockets', 'JWT', 'Java', 'Laravel'],
+    items: ['Node.js', 'Express.js', 'TypeScript', 'REST API', 'WebSockets', 'JWT', 'Java'],
   },
   {
     id: 'integrations',

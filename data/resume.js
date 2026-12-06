@@ -13,7 +13,8 @@ Full-stack developer who builds and maintains enterprise CRM, transportation, wo
 
 TECHNICAL SKILLS
 - Frontend: JavaScript, TypeScript, React.js, Next.js, Tailwind CSS, HTML, CSS, Bootstrap, jQuery
-- Backend: Node.js, Express.js, REST APIs, WebSockets, JWT, PHP, Laravel, Java
+- Backend: Node.js, Express.js, REST APIs, WebSockets, JWT, Java
+- Note: Charl used PHP/Laravel in a past role (MPOtech) but no longer works with it; his current focus is JavaScript/TypeScript
 - Databases: PostgreSQL, MongoDB, MySQL
 - Integrations: Telnyx (SMS and VoIP), Google Gemini API, Stripe, Mapbox GL JS, Clerk, Webhooks
 - Desktop: Electron.js, Screen Capture API, MediaRecorder API
@@ -24,14 +25,17 @@ TECHNICAL SKILLS
 PROFESSIONAL EXPERIENCE
 
 Mid Full Stack Web Developer, Action Auto Sales & Finance LLC (Feb 2026 - Present)
-- Develop and maintain enterprise CRM, transportation and load-board, workforce-management, and internal communication systems used in daily business operations
-- Build end-to-end CRM features: lead management, customer lifecycle tracking, appointment scheduling, sales pipelines, reporting dashboards, and automated workflows
-- Integrate Telnyx-powered SMS, VoIP calling, and unified customer communication, including automated reminders and missed-call text-back
-- Develop AI-powered customer engagement tools with Google Gemini (intelligent responses, automated workflows, human-agent handoffs); implemented Supra Leo, an assistant that helps staff write and refine messages
-- Develop and maintain TimeProof and its Electron desktop application for employee time tracking, activity monitoring, screen capture, and device management
-- Build real-time messaging, notifications, location tracking, and team collaboration features; delivered load creation, driver assignment, and proof-of-delivery submission for transportation operations
-- Manage third-party API integrations, database operations, production deployments, performance optimization, and system reliability
-- Conduct functional, integration, and regression testing before releases
+Builds and maintains Suprah AI, a production business platform used daily across the company, owning features end to end from planning to deployment and production monitoring. Main areas:
+- Suprah CRM: lead management (creation, assignment, status workflows, activity history), sales pipelines, customer records and lifecycle, appointment scheduling with Month/Week/Day/Agenda calendar views and automated SMS/email reminders, and a unified Lead Inbox that combines SMS, calls, and email into one real-time conversation history
+- Telnyx SMS and VoIP: inbound and outbound SMS through webhooks, a browser-based softphone, call routing and logging, delivery tracking, missed-call text-back, and opt-out / Do Not Contact safeguards
+- AI and automation: AI-powered customer engagement with Google Gemini, human-agent handoffs, Supra Leo (an assistant that helps staff write messages), CRM automations, and embeddable Text Us and Book a Test Drive widgets for dealership websites, plus email campaigns
+- SupraSpace: real-time internal messaging with rich-text formatting, reactions, forwarding, pinned messages, drag-and-drop attachments, GIFs, and media viewers across desktop and mobile
+- Suprah TimeProof: workforce management with shift and break tracking (cross-midnight and timezone handling), a live shift board, attendance reports with CSV export, screenshot history, and role- and department-based access to monitoring data
+- TimeProof Tray App (Electron): system tray desktop app with IPC, web-to-desktop sign-in and server-mediated device pairing, heartbeat checks, OS-level idle detection, and screenshot and screen recording with the MediaRecorder API
+- Location tracking: Mapbox-based location sharing, department-specific location rules, and desktop-to-mobile device switching while keeping one active shift per employee
+- Transportation and load board: load creation, driver assignment, proof-of-delivery submission, and dispatch dashboards with real-time updates
+- Production work: root-cause analysis across frontend, backend, database, and integrations; type checks and functional, integration, and regression testing; Git workflows and Vercel deployments
+- Uses Claude Code and OpenAI Codex for codebase exploration, planning, debugging, and code review, while reviewing and testing every change before release
 
 Full Stack Software Engineer (Freelance), Ember (Oct 2025 - Dec 2025)
 - Led development of a TypeScript-based fitout management platform from system architecture through deployment
@@ -55,7 +59,7 @@ IT Support Specialist (Intern), Your Virtual World (Sep 2022 - Feb 2023)
 - Configured devices and software for new hires and supported backup and recovery
 
 SELECTED PROJECTS
-- Suprah CRM / Suprah-AI (Next.js, Node.js, TypeScript, MongoDB): CRM and load-board platform for transportation logistics with real-time updates, AI-powered tools, Mapbox driver tracking, Stripe payments for dealers, drivers, and customers, and operational reporting
+- Suprah AI (Next.js, TypeScript, Node.js, MongoDB, Electron, Telnyx): all-in-one business platform for an auto dealership group, covering the CRM, SupraSpace messaging, TimeProof workforce tracking and its Electron tray app, location tracking, and the transportation load board (see the Action Auto role above). Earlier work on the Suprah app also included Mapbox driver tracking and Stripe payments for dealers, drivers, and customers
 - UCTG Workspace (Next.js, TypeScript, Express, MongoDB, Socket.IO): internal workspace with projects and tasks, real-time team chat, time tracking and attendance, two-step leave approvals, client billing, and per-module role-based permissions
 - Fitout Manager (Next.js, Node.js, TypeScript, MongoDB): role-based portals, secure authentication, project approvals, task tracking, budgeting, and activity dashboards
 - Apex Innovations Website (Next.js, React, TypeScript, Tailwind CSS): company profile and marketing site at apexinnovations.ph with a consultation inquiry form

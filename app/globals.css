@@ -1251,6 +1251,11 @@ body.preview-open {
   font-weight: 700;
 }
 
+.log-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
 /* Long bullet lists: extra points slide open on hover or via the toggle */
 .log-more {
   display: grid;
